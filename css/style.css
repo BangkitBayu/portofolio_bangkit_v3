@@ -78,6 +78,7 @@ body {
 }
 
 header {
+  position: relative;
   transition: ease-in 0.4s;
   top: 0;
   position: sticky;
@@ -91,6 +92,7 @@ header {
 
 header .logo h2 {
   color: var(--titleColor);
+  font-size: clamp(1.2rem, 5vw, 1.8rem);
 }
 
 header nav ul {
@@ -130,7 +132,6 @@ header nav ul li a:hover {
   color: var(--primaryColor);
 }
 
-
 header nav ul li:hover::after {
   width: 100%;
   height: 3px;
@@ -166,7 +167,7 @@ header nav ul li:nth-child(2) {
   transition: ease-in 0.5s;
   animation: fill-text 2s forwards;
   background-repeat: no-repeat;
-  background-position: left center; 
+  background-position: left center;
   background-size: 0% 100%;
 }
 
@@ -491,6 +492,84 @@ footer .navigation {
 footer .navigation:hover {
   text-decoration: underline;
 }
+
+header .ham-menu {
+  margin-inline-end: 15px;
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+  align-items: center;
+  flex-direction: column;
+  display: none;
+}
+
+header .ham-menu span {
+  width: 22px;
+  height: 3px;
+  border-radius: 5px;
+  background-color: white;
+  z-index: 100;
+}
+
+header .ham-menu input[type="checkbox"] {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  z-index: 2;
+  appearance: none;
+}
+
+header .ham-menu span:checked {
+  transform: scale(5);
+}
+
+@media screen and (max-width: 728px) {
+  html {
+    scrollbar-width: none;
+  }
+  header {
+    position: fixed;
+    width: 100vw;
+    background-color: #282828e7;
+    /* box-shadow: 0 0 20px 2px #0066ff; */
+    /* border-bottom: 1px solid #d2d2d2ec; */
+  }
+
+  header .ham-menu {
+    display: flex;
+  }
+
+  header nav ul {
+    display: none;
+  }
+
+  .active {
+    gap: 15px;
+    position: absolute;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 32px;
+    padding: 20px 25px;
+    width: 100vw;
+    background-color: #222222b4;
+    transition: ease-in-out 0.4s;
+  }
+}
+
+/* header nav ul .active {
+  position: absolute;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: 34px;
+  padding: 20px 25px;
+  width: 100vw;
+  background-color: #222222b4;
+  transition: ease-in 0.4s;
+} */
 
 /* header nav ul li:nth-child(2) button {
   background-color: #0066ff;
