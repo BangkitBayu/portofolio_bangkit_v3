@@ -78,7 +78,7 @@ body {
 }
 
 header {
-  position: relative;
+  /* position: relative; */
   transition: ease-in 0.4s;
   top: 0;
   position: sticky;
@@ -244,6 +244,10 @@ header nav ul li:nth-child(2) {
   color: hsla(0, 0%, 100%, 0);
   animation: scroll-reveal linear forwards;
   animation-timeline: view();
+}
+
+#text-section .scroll-reveal h2 {
+  font-size: clamp(2.4rem , 5vw , 4rem);
 }
 
 @keyframes scroll-reveal {
@@ -556,6 +560,11 @@ header .ham-menu span:checked {
     background-color: #222222b4;
     transition: ease-in-out 0.4s;
   }
+
+  #hero-section .hero-content .main-content span {
+    padding: 5px;
+  }
+
 }
 
 /* header nav ul .active {
