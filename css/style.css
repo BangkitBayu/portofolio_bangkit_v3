@@ -183,7 +183,7 @@ header nav ul li:nth-child(2) {
 #hero-section .hero-content .main-content p {
   color: var(--descColor);
   text-align: center;
-  font-size: clamp(1rem, 1vw, 3.4rem);
+  font-size: clamp(1rem, 1.5vw, 3.4rem);
 }
 
 #hero-section .hero-content .btn-container {
@@ -200,7 +200,7 @@ header nav ul li:nth-child(2) {
 }
 
 #hero-section .hero-content .btn-container button:first-child {
-  color: var(--subtitleColor);
+  color: var(--titleColor);
   background-image: radial-gradient(
     circle at top left,
     #0066ff,
@@ -239,22 +239,30 @@ header nav ul li:nth-child(2) {
   background-color: #0b0c2a;
 }
 
-#text-section .scroll-reveal > * {
+/* #text-section .scroll-reveal > * {
   transition: ease-in-out 3s;
   color: hsla(0, 0%, 100%, 0);
   animation: scroll-reveal linear forwards;
   animation-timeline: view();
-}
+} */
 
 #text-section .scroll-reveal h2 {
-  font-size: clamp(2.4rem , 5vw , 4rem);
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  text-align: center;
+  transition: opacity ease-in-out 0.4s 0.1s;
+  color: var(--titleColor);
+  opacity: 0.1;
+  /* color: hsla(0, 0%, 100%, 0); */
 }
 
-@keyframes scroll-reveal {
+#text-section .scroll-reveal h2.visible {
+  opacity: 1;
+}
+/* @keyframes scroll-reveal {
   to {
     color: var(--titleColor);
   }
-}
+} */
 
 #about-section .about-content .main-content {
   margin-top: 20px;
@@ -562,9 +570,9 @@ header .ham-menu span:checked {
   }
 
   #hero-section .hero-content .main-content span {
-    padding: 5px;
+    padding-inline: 3px;
+    border-radius: 5px;
   }
-
 }
 
 /* header nav ul .active {
